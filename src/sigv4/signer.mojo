@@ -198,7 +198,8 @@ def canonical_path(path: String, normalize: Bool = False) -> String:
     if p == "":
         return String("/")
     if not p.startswith("/"):
-        p = String("/") + p
+        var padded = String("/") + p
+        p = padded^
 
     if not normalize:
         return url_encode(p, encode_slash=False)
