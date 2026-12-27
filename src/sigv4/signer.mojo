@@ -13,7 +13,7 @@ libcurl shim, this tin calls libc's `time` directly, so it needs no FFI shim.
 """
 
 
-from std.ffi import external_call
+import libc
 
 from .crypto import hmac_sha256, sha256_hex, to_hex
 
@@ -118,7 +118,7 @@ def epoch_now() -> Int:
     Mojo's `std.time` offers only a monotonic clock, and SigV4 needs a real
     UTC timestamp — AWS rejects requests more than 15 minutes out of skew.
     """
-    return Int(external_call["time", Int64](Int(0)))
+    return Int(libc.time())
 
 
 def _pad2(v: Int) -> String:
