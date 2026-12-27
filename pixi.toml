@@ -7,7 +7,8 @@ description = "AWS Signature Version 4 for Mojo: header and presigned flavours, 
 preview = ["pixi-build"]
 platforms = ["osx-arm64", "linux-64"]
 
-# No FFI shim and no C library: the only foreign call is libc's `time`. The
+# No FFI shim and no C library: the only foreign calls are to the C library,
+# `time` and Linux's `getauxval`, declared by the `libc` package. The
 # OpenSSL libcrypto below is a test-only oracle for SHA-256 (the tests skip
 # that comparison when it is absent) and nothing in `sigv4` links it.
 # One toolchain: the tin, its tests and every consumer use the same Mojo
@@ -17,6 +18,7 @@ platforms = ["osx-arm64", "linux-64"]
 # mojo-compiler) because the fmt tasks need `mojo format`.
 [dependencies]
 mojo = "==1.3.0"
+libc = { git = "https://github.com/magmalake/libc.mojo", rev = "b45deb4b678e0a38c4a07da2bac9bcc454733395" }
 openssl = ">=3,<4"
 
 [tasks]
@@ -44,9 +46,11 @@ format = "precompiled"
 
 [package.host-dependencies]
 mojo-compiler = "==1.3.0"
+libc = { git = "https://github.com/magmalake/libc.mojo", rev = "b45deb4b678e0a38c4a07da2bac9bcc454733395" }
 
 [package.build-dependencies]
 mojo-compiler = "==1.3.0"
 
 [package.run-dependencies]
 mojo-compiler = "==1.3.0"
+libc = { git = "https://github.com/magmalake/libc.mojo", rev = "b45deb4b678e0a38c4a07da2bac9bcc454733395" }
