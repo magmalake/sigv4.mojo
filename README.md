@@ -32,6 +32,18 @@ for EC2, Cost Explorer and Pricing.
   and OpenSSL's `libcrypto` as an oracle when the environment has it;
 - RFC 4231 HMAC-SHA256 vectors.
 
+## Install
+
+`sigv4` is on [Mojo Forge](https://forge.mojolang.org), prebuilt for macOS (Apple silicon) and Linux (x86-64). It needs exactly Mojo 1.3.0:
+
+```sh
+pixi init app -c conda-forge -c https://conda.modular.com/max -c https://forge.mojolang.org && cd app
+pixi add "mojo-compiler==1.3.0" "https://forge.mojolang.org::sigv4"
+```
+
+Or from a checkout next to your project: `-I ../sigv4.mojo/src`, and the same
+for [libc.mojo](https://github.com/magmalake/libc.mojo).
+
 ## Use
 
 ```mojo
@@ -68,9 +80,6 @@ Signing is all that is here: credentials, HTTP and retries are the caller's.
 ```bash
 pixi run test               # Mojo 1.3.0
 ```
-
-Consume it the magmalake way, by source path: check it out next to your
-project and add `-I ../sigv4.mojo/src`.
 
 ## License
 
